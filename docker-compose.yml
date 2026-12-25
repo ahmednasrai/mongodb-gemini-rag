@@ -1,0 +1,42 @@
+services:
+  mongo:
+    image: mongo:7
+    container_name: rag_mongodb
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+  streamlit:
+    build: .
+    container_name: rag_streamlit
+    restart: unless-stopped
+    depends_on:
+      - mongo
+    env_file:
+      - .env
+    environment:
+      - MONGODB_URI=mongodb://mongo:27017
+      - USE_ATLAS_VECTOR_SEARCH=false
+    ports:
+      - "8501:8501"
+    command: streamlit run src/app.py --server.address=0.0.0.0 --server.port=8501
+
+  api:
+    build: .
+    container_name: rag_fastapi
+    restart: unless-stopped
+    depends_on:
+      - mongo
+    env_file:
+      - .env
+    environment:
+      - MONGODB_URI=mongodb://mongo:27017
+      - USE_ATLAS_VECTOR_SEARCH=false
+    ports:
+      - "8000:8000"
+    command: uvicorn src.api:app --host 0.0.0.0 --port 8000
+
+volumes:
+  mongo_data:
