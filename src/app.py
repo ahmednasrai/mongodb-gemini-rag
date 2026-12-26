@@ -48,7 +48,7 @@ with st.sidebar:
         accept_multiple_files=True,
     )
 
-    if st.button("فهرسة الملفات في MongoDB", use_container_width=True, type="primary"):
+    if st.button("فهرسة الملفات  ", use_container_width=True, type="primary"):
         if not uploaded_files:
             st.warning("اختر ملفًا واحدًا على الأقل.")
         else:
@@ -85,7 +85,7 @@ with st.sidebar:
         rag.clear_history(SESSION_ID)
         st.rerun()
 
-st.title("🤖 مساعدك الذكي للمستندات (RAG + MongoDB)")
+st.title("🤖 مساعدك الذكي للمستندات ")
 st.caption("اسأل أي سؤال بالعربية أو الإنجليزية، وستظهر الإجابة مع رقم الصفحة والمصدر.")
 
 history = rag.get_history(SESSION_ID)

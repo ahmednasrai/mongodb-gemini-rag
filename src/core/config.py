@@ -9,7 +9,7 @@ load_dotenv()
 class Settings:
     # Gemini API
     gemini_api_key: str = os.getenv("GEMINI_API_KEY", "")
-    chat_model: str = os.getenv("GEMINI_CHAT_MODEL", "gemini-2.5-flash")
+    chat_model: str = os.getenv("GEMINI_CHAT_MODEL", "gemini-3.5-flash-lite")
     embedding_model: str = os.getenv("GEMINI_EMBEDDING_MODEL", "gemini-embedding-001")
 
     # MongoDB
